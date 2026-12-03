@@ -1,14 +1,9 @@
-# Лабораторная работа № 9 — Git stash, rebase, tag
-
-Автор: укажите ФИО и группу.
+# Лабораторная работа № 9
 
 ## Python-практика
-Выполнен вариант 1: класс `Streamer`, методы `add_donate`, `total_donates`, `average_donate`, функции `print_stats` и `is_popular`. Используются списки, циклы, условия и функции; сторонние библиотеки не нужны.
+Вариант 1 — класс Streamer. Реализованы методы add_donate, total_donates и average_donate, а также функции print_stats и is_popular.
 
 ## Запуск
 ```bash
 python main.py
 ```
-
-## Git-практика
-Последовательность команд для `stash`, `rebase`, аннотированного тега `v1.0`, `fetch` и `pull` описана в `GIT_WORKFLOW.md`. Эти действия необходимо выполнить в локальном Git-репозитории, связанном с GitHub.
