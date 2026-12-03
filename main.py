@@ -1,5 +1,3 @@
-"""Лабораторная работа № 9 — класс Streamer (вариант 1)."""
-
 class Streamer:
     def __init__(self, nick, subscribers):
         self.nick = nick
@@ -7,8 +5,6 @@ class Streamer:
         self.subscribers = subscribers
 
     def add_donate(self, amount):
-        if amount < 0:
-            raise ValueError("Сумма доната не может быть отрицательной.")
         self.donates.append(amount)
 
     def total_donates(self):
@@ -18,34 +14,26 @@ class Streamer:
         return total
 
     def average_donate(self):
-        if not self.donates:
+        if len(self.donates) == 0:
             return 0
         return self.total_donates() / len(self.donates)
 
 
 def print_stats(streamer):
-    """Печатает карточку статистики стримера."""
-    print(f"Стример: {streamer.nick}")
-    print(
-        f"Донатов: {len(streamer.donates)}, "
-        f"сумма: {streamer.total_donates()}, "
-        f"средний: {streamer.average_donate():.1f}"
-    )
-    print(f"Подписчиков: {streamer.subscribers}")
+    print("Стример:", streamer.nick)
+    print("Донатов:", len(streamer.donates),
+          "сумма:", streamer.total_donates(),
+          "средний:", round(streamer.average_donate(), 1))
+    print("Подписчиков:", streamer.subscribers)
 
 
 def is_popular(streamer):
     return streamer.subscribers > 1000
 
 
-def main():
-    streamer = Streamer("ShadowStorm", 1500)
-    streamer.add_donate(100)
-    streamer.add_donate(250)
-    streamer.add_donate(50)
-    print_stats(streamer)
-    print("Популярен:", is_popular(streamer))
-
-
-if __name__ == "__main__":
-    main()
+s = Streamer("ShadowStorm", 1500)
+s.add_donate(100)
+s.add_donate(250)
+s.add_donate(50)
+print_stats(s)
+print("Популярен:", is_popular(s))
